@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CabZab - Premium Cab Booking Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+        
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 100vh;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+        }
+        
+        .premium-gradient {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 30%, #f093fb 60%, #ffd89b 100%);
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #ffd89b 0%, #f093fb 50%, #667eea 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .glass {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(25px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+        
+        .glass-premium {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(30px);
+            border: 1px solid rgba(255, 215, 155, 0.2);
+            box-shadow: 0 12px 40px rgba(102, 126, 234, 0.2);
+        }
+        
+        .floating-animation {
+            animation: floating 4s ease-in-out infinite;
+        }
+        
+        @keyframes floating {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            25% { transform: translateY(-15px) rotate(2deg); }
+            50% { transform: translateY(-25px) rotate(0deg); }
+            75% { transform: translateY(-10px) rotate(-2deg); }
+        }
+        
+        .pulse-glow {
+            animation: pulse-glow 3s ease-in-out infinite alternate;
+        }
+        
+        @keyframes pulse-glow {
+            from { 
+                box-shadow: 0 0 20px rgba(255, 215, 155, 0.4), 0 0 40px rgba(102, 126, 234, 0.2);
+                transform: scale(1);
+            }
+            to { 
+                box-shadow: 0 0 40px rgba(255, 215, 155, 0.8), 0 0 80px rgba(102, 126, 234, 0.4);
+                transform: scale(1.02);
+            }
+        }
+        
+        .slide-in {
+            animation: slideIn 1s ease-out forwards;
+            opacity: 0;
+            transform: translateY(60px);
+        }
+        
+        @keyframes slideIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .cab-move {
+            animation: cabMove 5s ease-in-out infinite;
+        }
+        
+        @keyframes cabMove {
+            0%, 100% { transform: translateX(0px) scale(1); }
+            25% { transform: translateX(50px) scale(1.1); }
+            50% { transform: translateX(150px) scale(1); }
+            75% { transform: translateX(100px) scale(1.1); }
+        }
+        
+        .hover-scale {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .hover-scale:hover {
+            transform: scale(1.05) translateY(-5px);
+            box-shadow: 0 20px 60px rgba(102, 126, 234, 0.3);
+        }
+        
+        .typing-animation {
+            overflow: hidden;
+            border-right: 3px solid #ffd89b;
+            white-space: nowrap;
+            animation: typing 4s steps(50, end), blink-caret 1s step-end infinite;
+        }
+        
+        @keyframes typing {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+        
+        @keyframes blink-caret {
+            from, to { border-color: transparent; }
+            50% { border-color: #ffd89b; }
+        }
+        
+        .particle {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background: linear-gradient(45deg, #ffd89b, #f093fb);
+            border-radius: 50%;
+            animation: particle-float 8s ease-in-out infinite;
+        }
+        
+        @keyframes particle-float {
+            0%, 100% { 
+                transform: translateY(0px) rotate(0deg) scale(1); 
+                opacity: 0.8; 
+            }
+            25% { 
+                transform: translateY(-80px) rotate(90deg) scale(1.2); 
+                opacity: 1; 
+            }
+            50% { 
+                transform: translateY(-120px) rotate(180deg) scale(0.8); 
+                opacity: 0.6; 
+            }
+            75% { 
+                transform: translateY(-60px) rotate(270deg) scale(1.1); 
+                opacity: 0.9; 
+            }
+        }
+        
+        .morphing-bg {
+            background: linear-gradient(-45deg, #1a1a2e, #16213e, #0f3460, #667eea, #764ba2);
+            background-size: 400% 400%;
+            animation: gradient-shift 20s ease infinite;
+        }
+        
+        @keyframes gradient-shift {
+            0% { background-position: 0% 50%; }
+            25% { background-position: 100% 50%; }
+            50% { background-position: 100% 100%; }
+            75% { background-position: 0% 100%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .whatsapp-float {
+            position: fixed;
+            width: 64px;
+            height: 64px;
+            bottom: 24px;
+            right: 24px;
+            background: linear-gradient(135deg, #25d366 0%, #128c7e 100%);
+            color: #FFF;
+            border-radius: 50px;
+            text-align: center;
+            font-size: 28px;
+            box-shadow: 0 8px 32px rgba(37, 211, 102, 0.4);
+            z-index: 100;
+            animation: bounce 3s infinite;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        @media (min-width: 640px) {
+            .whatsapp-float {
+                width: 70px;
+                height: 70px;
+                bottom: 40px;
+                right: 40px;
+                font-size: 32px;
+            }
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0) scale(1); }
+            10% { transform: translateY(-8px) scale(1.1); }
+            30% { transform: translateY(-4px) scale(1.05); }
+            40% { transform: translateY(-12px) scale(1.1); }
+            60% { transform: translateY(-6px) scale(1.05); }
+        }
+        
+        .service-card {
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+        
+        .service-card:hover {
+            transform: rotateY(8deg) rotateX(8deg) scale(1.05) translateY(-10px);
+            box-shadow: 0 25px 80px rgba(102, 126, 234, 0.4);
+        }
+        
+        .premium-button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .premium-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.6s;
+        }
+        
+        .premium-button:hover::before {
+            left: 100%;
+        }
+        
+        .premium-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.4);
+        }
+        
+        .form-input {
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            color: #ffffff;
+            transition: all 0.3s ease;
+            min-height: 48px;
+        }
+        
+        .form-input:focus {
+            border-color: #ffd89b;
+            box-shadow: 0 0 20px rgba(255, 215, 155, 0.3);
+            background: rgba(255, 255, 255, 0.08);
+        }
+        
+        .form-input::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+        
+        .premium-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.05) 100%);
+            backdrop-filter: blur(30px);
+            border: 1px solid rgba(255, 215, 155, 0.2);
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.3);
+        }
+        
+        .gold-accent {
+            color: #ffd89b;
+        }
+        
+        .text-premium {
+            color: rgba(255, 255, 255, 0.9);
+        }
+        
+        .text-premium-light {
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        .nav-glass {
+            background: rgba(26, 26, 46, 0.8);
+            backdrop-filter: blur(25px);
+            border-bottom: 1px solid rgba(255, 215, 155, 0.1);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 nav-glass">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-3">
+                    <img src="CZ logo.png" alt="CabZab Logo" class="w-12 h-12 object-contain">
+                    <span class="text-2xl font-bold gradient-text">CabZab</span>
+                </div>
+                
+                <div class="flex items-center">
+                    <button onclick="toggleMobileMenu()" class="p-3 rounded-lg glass md:hidden">
+                        <i class="fas fa-bars text-white"></i>
+                    </button>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#" onclick="showPage('home')" class="text-premium hover:text-gold-accent transition-colors font-medium">Home</a>
+                    <a href="#" onclick="showPage('shared')" class="text-premium hover:text-gold-accent transition-colors font-medium">Shared Cab</a>
+                    <a href="#" onclick="showPage('private')" class="text-premium hover:text-gold-accent transition-colors font-medium">Private Car</a>
+                    <a href="#" onclick="showPage('contact')" class="text-premium hover:text-gold-accent transition-colors font-medium">Contact</a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="hidden md:hidden glass-premium">
+            <div class="px-4 pt-2 pb-3 space-y-1">
+                <a href="#" onclick="showPage('home')" class="block px-4 py-3 text-premium hover:text-gold-accent transition-colors">Home</a>
+                <a href="#" onclick="showPage('shared')" class="block px-4 py-3 text-premium hover:text-gold-accent transition-colors">Shared Cab</a>
+                <a href="#" onclick="showPage('private')" class="block px-4 py-3 text-premium hover:text-gold-accent transition-colors">Private Car</a>
+                <a href="#" onclick="showPage('contact')" class="block px-4 py-3 text-premium hover:text-gold-accent transition-colors">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Home Page -->
+    <div id="homePage" class="page">
+        <!-- Hero Section -->
+        <section class="min-h-screen morphing-bg flex items-center justify-center relative overflow-hidden">
+            <!-- Animated Particles -->
+            <div class="particle" style="top: 15%; left: 10%; animation-delay: 0s;"></div>
+            <div class="particle" style="top: 70%; left: 85%; animation-delay: 2s;"></div>
+            <div class="particle" style="top: 40%; left: 70%; animation-delay: 4s;"></div>
+            <div class="particle" style="top: 80%; left: 20%; animation-delay: 6s;"></div>
+            <div class="particle" style="top: 25%; left: 60%; animation-delay: 1s;"></div>
+            
+            <div class="text-center z-10 px-4 max-w-sm mx-auto sm:max-w-lg md:max-w-4xl">
+                <h1 class="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-black text-white mb-6 slide-in">
+                     <span class="gradient-text">C</span>ab<span class="gradient-text">Z</span>ab
+                </h1>
+                <p class="text-xl sm:text-2xl md:text-3xl text-premium mb-8 typing-animation">
+                    Don't Wait - CabZab it !!
+                </p>
+                <div class="glass-premium rounded-3xl p-6 sm:p-8 mb-8 pulse-glow">
+                    <div class="text-3xl sm:text-4xl font-bold gold-accent mb-3">Special Offer!</div>
+                    <div class="text-lg sm:text-xl text-premium mb-2">Kanpur ↔ Lucknow</div>
+                    <div class="text-5xl sm:text-6xl font-black gradient-text mb-2">₹200</div>
+                    <div class="text-sm text-premium-light">per person</div>
+                </div>
+                <button onclick="showPage('shared')" class="premium-button text-white px-8 sm:px-12 py-4 sm:py-5 rounded-full font-bold text-lg sm:text-xl shadow-2xl w-full sm:w-auto">
+                    Book Now <i class="fas fa-arrow-right ml-3"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section class="py-16 sm:py-20 md:py-24">
+            <div class="max-w-7xl mx-auto px-4">
+                <h2 class="text-4xl sm:text-5xl md:text-6xl font-bold text-center mb-12 sm:mb-16 md:mb-20 gradient-text">Our Premium Services</h2>
+                <div class="grid gap-8 sm:gap-10 md:grid-cols-2">
+                    <!-- Shared Cab Card -->
+                    <div class="service-card premium-card rounded-3xl p-8 sm:p-10 hover-scale">
+                        <div class="text-center mb-8">
+                            <div class="w-20 h-20 sm:w-24 sm:h-24 premium-gradient rounded-full flex items-center justify-center mx-auto mb-6 floating-animation">
+                                <i class="fas fa-users text-white text-2xl sm:text-3xl"></i>
+                            </div>
+                            <h3 class="text-3xl sm:text-4xl font-bold text-white mb-3">Shared Cab</h3>
+                            <p class="text-premium-light text-lg">Kanpur ↔ Lucknow Route</p>
+                        </div>
+                        <div class="space-y-5 mb-8">
+                            <div class="flex justify-between items-center">
+                                <span class="text-premium text-lg">Price per person</span>
+                                <span class="text-3xl font-bold gold-accent">₹200</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-premium text-lg">Comfortable AC Rides</span>
+                                <span class="text-purple-400 font-semibold text-lg">❄️</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-premium text-lg">Live Tracking</span>
+                                <span class="text-green-400 text-xl"><i class="fas fa-check-circle"></i></span>
+                            </div>
+                        </div>
+                        <button onclick="showPage('shared')" class="w-full premium-button text-white py-4 rounded-2xl font-semibold text-lg">
+                            Book Shared Cab
+                        </button>
+                    </div>
+
+                    <!-- Private Car Card -->
+                    <div class="service-card premium-card rounded-3xl p-8 sm:p-10 hover-scale">
+                        <div class="text-center mb-8">
+                            <div class="w-20 h-20 sm:w-24 sm:h-24 premium-gradient rounded-full flex items-center justify-center mx-auto mb-6 floating-animation" style="animation-delay: 2s;">
+                                <i class="fas fa-car text-white text-2xl sm:text-3xl"></i>
+                            </div>
+                            <h3 class="text-3xl sm:text-4xl font-bold text-white mb-3">Private Car</h3>
+                            <p class="text-premium-light text-lg">Anywhere in India</p>
+                        </div>
+                        <div class="space-y-5 mb-8">
+                             <div class="flex justify-center items-center">
+                              <span class="text-premium-light font-bold text-lg text-center">Luxury Comfort with Professional Driver</span>
+                             </div>
+                             <div class="flex justify-between items-center">
+                              <span class="text-premium text-lg">Car Types</span>
+                              <span class="text-purple-400 font-semibold text-lg">Hatchback · Sedan · SUV</span>
+                             </div>
+                             <div class="flex justify-between items-center">
+                             <span class="text-premium text-lg">Availability</span>
+                             <span class="text-green-400 text-lg"><i class="fas fa-clock"></i> 24/7</span>
+                              </div>
+                        </div>
+                        <button onclick="showPage('private')" class="w-full premium-button text-white py-4 rounded-2xl font-semibold text-lg">
+                            Book Private Car
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Shared Cab Page -->
+    <div id="sharedPage" class="page hidden">
+        <section class="pt-24 pb-16 premium-gradient">
+            <div class="max-w-4xl mx-auto px-4 text-center">
+                <h1 class="text-5xl sm:text-6xl font-bold text-white mb-6">Shared Cab Service</h1>
+                <p class="text-xl sm:text-2xl text-white/90">Kanpur ↔ Lucknow at just ₹200 per person</p>
+            </div>
+        </section>
+
+        <section class="py-16">
+            <div class="max-w-6xl mx-auto px-4">
+                <!-- Live Tracking Simulation -->
+                <div class="premium-card rounded-3xl p-8 mb-10">
+                    <h3 class="text-3xl font-bold text-center mb-8 gradient-text">Live Cab Tracking</h3>
+                    <div class="bg-gradient-to-r from-green-900/30 to-blue-900/30 rounded-3xl p-8 relative overflow-hidden" style="height: 250px;">
+                        <div class="absolute top-6 left-6 bg-blue-500 text-white px-4 py-2 rounded-full text-sm font-semibold">
+                            Naubasta
+                        </div>
+                        <div class="absolute top-6 right-6 bg-red-500 text-white px-4 py-2 rounded-full text-sm font-semibold">
+                            Transport Nagar
+                        </div>
+                        <div class="absolute top-1/2 left-12 transform -translate-y-1/2 cab-move">
+                            <i class="fas fa-taxi text-yellow-400 text-4xl"></i>
+                        </div>
+                        <div class="absolute bottom-6 left-1/2 transform -translate-x-1/2 glass-premium px-6 py-3 rounded-full">
+                            <span class="text-green-400 font-semibold text-lg">En Route • ETA: 45 mins</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Schedule & Booking -->
+                <div class="grid gap-8 lg:grid-cols-2">
+                    <!-- Schedule -->
+                    <div class="premium-card rounded-3xl p-8">
+                        <h3 class="text-2xl sm:text-3xl font-bold mb-8 gradient-text">Daily Schedule</h3>
+                        <div class="space-y-6">
+                            <div class="bg-gradient-to-r from-purple-900/30 to-pink-900/30 rounded-2xl p-6">
+                                <div class="font-semibold text-purple-400 text-lg mb-2">From Kanpur (Naubasta)</div>
+                                <div class="text-3xl font-bold text-white">12:00 PM & 6:00 PM</div>
+                            </div>
+                            <div class="bg-gradient-to-r from-blue-900/30 to-purple-900/30 rounded-2xl p-6">
+                                <div class="font-semibold text-blue-400 text-lg mb-2">From Lucknow (Transport Nagar)</div>
+                                <div class="text-3xl font-bold text-white">3:00 PM & 8:00 PM</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Booking Form -->
+                    <div class="premium-card rounded-3xl p-8">
+                        <h3 class="text-2xl sm:text-3xl font-bold mb-8 gradient-text">Book Your Ride</h3>
+                        <form id="sharedBookingForm" class="space-y-6">
+                            <div>
+                                <label class="block text-sm font-medium mb-3 text-premium">Route</label>
+                                <select name="route" class="w-full form-input rounded-2xl">
+                                    <option>Kanpur to Lucknow</option>
+                                    <option>Lucknow to Kanpur</option>
+                                </select>
+                            </div>
+                            <div class="grid gap-4 sm:grid-cols-2">
+                                <div>
+                                    <label class="block text-sm font-medium mb-3 text-premium">Date</label>
+                                    <input type="date" name="date" class="w-full form-input rounded-2xl">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium mb-3 text-premium">Time</label>
+                                    <select name="time" class="w-full form-input rounded-2xl">
+                                        <option>12:00 PM</option>
+                                        <option>6:00 PM</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="grid gap-4 sm:grid-cols-2">
+                                <div>
+                                    <label class="block text-sm font-medium mb-3 text-premium">Passengers</label>
+                                    <select name="passengers" class="w-full form-input rounded-2xl">
+                                        <option>1</option>
+                                        <option>2</option>
+                                        <option>3</option>
+                                        <option>4</option>
+                                        <option>5</option>
+                                        <option>6</option>
+                                        <option>7</option>
+                                        <option>8</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium mb-3 text-premium">Car Type</label>
+                                    <select class="w-full form-input rounded-2xl">
+                                        <option>Hatchback</option>
+                                        <option>SUV</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-3 text-premium">Full Name</label>
+                                <input type="text" placeholder="Enter your full name" name="name" class="w-full form-input rounded-2xl">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-3 text-premium">Phone Number</label>
+                                <input type="tel" placeholder="+91 XXXXX XXXXX" name="phone" class="w-full form-input rounded-2xl">
+                            </div>
+                            <div class="bg-gradient-to-r from-green-900/30 to-emerald-900/30 rounded-2xl p-6">
+                                <div class="flex justify-between items-center">
+                                    <span class="font-semibold text-premium text-lg">Total Fare:</span>
+                                    <span class="text-4xl font-bold gold-accent">₹200</span>
+                                </div>
+                            </div>
+                            <button type="submit" class="w-full premium-button text-white py-5 rounded-2xl font-semibold text-lg">
+                                <i class="fab fa-whatsapp mr-3"></i>Confirm Booking via WhatsApp
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Private Car Page -->
+    <div id="privatePage" class="page hidden">
+        <section class="pt-24 pb-16 premium-gradient">
+            <div class="max-w-4xl mx-auto px-4 text-center">
+                <h1 class="text-5xl sm:text-6xl font-bold text-white mb-6">Private Car Booking</h1>
+                <p class="text-xl sm:text-2xl text-white/90">Travel anywhere in India from Kanpur</p>
+            </div>
+        </section>
+
+        <section class="py-16">
+            <div class="max-w-5xl mx-auto px-4">
+                <div class="premium-card rounded-3xl p-8 sm:p-10">
+                    <h3 class="text-3xl font-bold mb-10 gradient-text">Book Your Private Ride</h3>
+                    <form id="privateBookingForm" class="space-y-8">
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-medium mb-3 text-premium">Pickup Location</label>
+                                <input type="text" placeholder="Enter pickup location" name="pickup" class="w-full form-input rounded-2xl">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-3 text-premium">Drop Location</label>
+                                <input type="text" placeholder="Enter destination" name="drop" class="w-full form-input rounded-2xl">
+                            </div>
+                        </div>
+                        
+                        <div class="grid md:grid-cols-3 gap-6">
+                            <div>
+                                <label class="block text-sm font-medium mb-3 text-premium">Journey Date</label>
+                                <input type="date" name="date" class="w-full form-input rounded-2xl">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-3 text-premium">Journey Time</label>
+                                <input type="time" name="time" class="w-full form-input rounded-2xl">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-3 text-premium">Passengers</label>
+                                <select name="passengers" class="w-full form-input rounded-2xl">
+                                    <option>1</option>
+                                    <option>2</option>
+                                    <option>3</option>
+                                    <option>4</option>
+                                    <option>5+</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Car Type Selection -->
+                        <div>
+                            <label class="block text-sm font-medium mb-6 text-premium">Select Car Type</label>
+                            <div class="grid md:grid-cols-3 gap-6">
+                                <div class="premium-card rounded-2xl p-6 cursor-pointer hover-scale border-2 border-transparent hover:border-gold-accent">
+                                    <div class="text-center">
+                                        <i class="fas fa-car text-4xl gold-accent mb-4"></i>
+                                        <div class="font-semibold text-white text-lg">Hatchback</div>
+                                        <div class="text-sm text-premium-light">4 Seater</div>
+                                    </div>
+                                </div>
+                                <div class="premium-card rounded-2xl p-6 cursor-pointer hover-scale border-2 border-transparent hover:border-gold-accent">
+                                    <div class="text-center">
+                                        <i class="fas fa-car-side text-4xl gold-accent mb-4"></i>
+                                        <div class="font-semibold text-white text-lg">Sedan</div>
+                                        <div class="text-sm text-premium-light">4-5 Seater</div>
+                                    </div>
+                                </div>
+                                <div class="premium-card rounded-2xl p-6 cursor-pointer hover-scale border-2 border-transparent hover:border-gold-accent">
+                                    <div class="text-center">
+                                        <i class="fas fa-truck text-4xl gold-accent mb-4"></i>
+                                        <div class="font-semibold text-white text-lg">SUV</div>
+                                        <div class="text-sm text-premium-light">6-7 Seater</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-medium mb-3 text-premium">Full Name</label>
+                                <input type="text" placeholder="Enter your full name" name="name" class="w-full form-input rounded-2xl">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-3 text-premium">Phone Number</label>
+                                <input type="tel" placeholder="+91 XXXXX XXXXX" name="phone" class="w-full form-input rounded-2xl">
+                            </div>
+                        </div>
+
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <button type="button" onclick="callNow()" class="premium-button text-white py-5 rounded-2xl font-semibold text-lg">
+                                <i class="fas fa-phone mr-3"></i>Call Now
+                            </button>
+                            <button type="submit" class="bg-gradient-to-r from-green-500 to-emerald-600 text-white py-5 rounded-2xl font-semibold text-lg hover-scale">
+                                <i class="fab fa-whatsapp mr-3"></i>WhatsApp Booking
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Contact Page -->
+    <div id="contactPage" class="page hidden">
+        <section class="pt-24 pb-16 premium-gradient">
+            <div class="max-w-4xl mx-auto px-4 text-center">
+                <h1 class="text-5xl sm:text-6xl font-bold text-white mb-6">Contact Us</h1>
+                <p class="text-xl sm:text-2xl text-white/90">We're here to help 24/7</p>
+            </div>
+        </section>
+
+        <section class="py-16">
+            <div class="max-w-6xl mx-auto px-4">
+                <div class="grid lg:grid-cols-2 gap-10">
+                    <!-- Contact Info -->
+                    <div class="premium-card rounded-3xl p-8 sm:p-10">
+                        <h3 class="text-3xl font-bold mb-8 gradient-text">Get in Touch</h3>
+                        <div class="space-y-8">
+                            <div class="flex items-center space-x-6">
+                                <div class="w-16 h-16 premium-gradient rounded-full flex items-center justify-center">
+                                    <i class="fas fa-phone text-white text-xl"></i>
+                                </div>
+                                <div>
+                                    <div class="font-semibold text-white text-lg">Phone</div>
+                                    <div class="text-purple-400 text-lg">+91 79854 17822</div>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-6">
+                                <div class="w-16 h-16 premium-gradient rounded-full flex items-center justify-center">
+                                    <i class="fab fa-whatsapp text-white text-xl"></i>
+                                </div>
+                                <div>
+                                    <div class="font-semibold text-white text-lg">WhatsApp</div>
+                                    <div class="text-purple-400 text-lg">+91 79854 17822</div>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-6">
+                                <div class="w-16 h-16 premium-gradient rounded-full flex items-center justify-center">
+                                    <i class="fas fa-envelope text-white text-xl"></i>
+                                </div>
+                                <div>
+                                    <div class="font-semibold text-white text-lg">Email</div>
+                                    <div class="text-purple-400 text-lg">cyberbeastyash@gmail.com</div>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-6">
+                                <div class="w-16 h-16 premium-gradient rounded-full flex items-center justify-center">
+                                    <i class="fas fa-map-marker-alt text-white text-xl"></i>
+                                </div>
+                                <div>
+                                    <div class="font-semibold text-white text-lg">Office Address</div>
+                                    <div class="text-premium-light">E.W.S 602, Barra-2, Kanpur, Uttar Pradesh, India</div>
+                                </div>
+                            </div>
+                            <div class="bg-gradient-to-r from-green-900/30 to-emerald-900/30 rounded-2xl p-6">
+                                <div class="font-semibold text-green-400 mb-3 text-lg">24/7 Availability</div>
+                                <div class="text-premium-light">We're always here to assist you with your travel needs</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Contact Form -->
+                    <div class="premium-card rounded-3xl p-8 sm:p-10">
+                        <h3 class="text-3xl font-bold mb-8 gradient-text">Send us a Message</h3>
+                        <form id="contactForm" class="space-y-6">
+                            <div>
+                                <label class="block text-sm font-medium mb-3 text-premium">Name</label>
+                                <input type="text" placeholder="Your full name" class="w-full form-input rounded-2xl">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-3 text-premium">Phone</label>
+                                <input type="tel" placeholder="+91 XXXXX XXXXX" class="w-full form-input rounded-2xl">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-3 text-premium">Email</label>
+                                <input type="email" placeholder="your@email.com" class="w-full form-input rounded-2xl">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-3 text-premium">Message</label>
+                                <textarea rows="4" placeholder="How can we help you?" class="w-full form-input rounded-2xl"></textarea>
+                            </div>
+                            <button type="submit" class="w-full premium-button text-white py-5 rounded-2xl font-semibold text-lg">
+                                Send Message <i class="fas fa-paper-plane ml-3"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // Mobile Menu Toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Page Navigation
+        function showPage(pageId) {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.add('hidden');
+            });
+            
+            // Show selected page
+            document.getElementById(pageId + 'Page').classList.remove('hidden');
+            
+            // Close mobile menu
+            document.getElementById('mobileMenu').classList.add('hidden');
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        // Form Submissions (Fixed Date Format)
+       document.getElementById('sharedBookingForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+
+           const formData = new FormData(this);
+           const pricePerPerson = 200;
+           const passengers = parseInt(formData.get('passengers'), 10) || 1;
+           const totalFare = pricePerPerson * passengers;
+
+    // ✅ Convert date from YYYY-MM-DD → DD-MM-YYYY
+    const rawDate = formData.get('date');
+    let formattedDate = rawDate;
+    if (rawDate && rawDate.includes('-')) {
+        const [year, month, day] = rawDate.split('-');
+        formattedDate = `${day}-${month}-${year}`;
+    }
+
+    const message = `Hi! I want to book a shared cab.\n\nRoute: ${formData.get('route')}\nDate: ${formattedDate}\nTime: ${formData.get('time')}\nPassengers: ${passengers}\nName: ${formData.get('name')}\nPhone: ${formData.get('phone')}\n\nTotal: ₹${totalFare}`;
+
+    window.open(`https://wa.me/917985417822?text=${encodeURIComponent(message)}`, '_blank');
+});
+
+       
+       // Change time options based on route selection
+           const routeSelect = document.querySelector('#sharedBookingForm select[name="route"]');
+           const timeSelect = document.querySelector('#sharedBookingForm select[name="time"]');
+
+           routeSelect.addEventListener('change', function () {
+           timeSelect.innerHTML = ''; // Clear existing options
+             if (this.value === 'Kanpur to Lucknow') {
+           timeSelect.innerHTML = `
+            <option>12:00 PM</option>
+            <option>6:00 PM</option>
+          `;
+          } else if (this.value === 'Lucknow to Kanpur') {
+           timeSelect.innerHTML = `
+            <option>3:00 PM</option>
+            <option>8:00 PM</option>
+         `;
+         }
+       });
+
+        document.getElementById('privateBookingForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const formData = new FormData(this);
+
+    // Convert date from YYYY-MM-DD → DD-MM-YYYY
+    const rawDate = formData.get('date');
+    let formattedDate = rawDate;
+    if (rawDate && rawDate.includes('-')) {
+        const [year, month, day] = rawDate.split('-');
+        formattedDate = `${day}-${month}-${year}`;
+    }
+
+    // Convert time from 24h → 12h with AM/PM
+    const rawTime = formData.get('time');
+    let formattedTime = rawTime;
+    if (rawTime && rawTime.includes(':')) {
+        let [hours, minutes] = rawTime.split(':');
+        hours = parseInt(hours);
+        const ampm = hours >= 12 ? 'PM' : 'AM';
+        hours = hours % 12 || 12; // 0 -> 12
+        formattedTime = `${hours}:${minutes} ${ampm}`;
+    }
+
+    const message = `Hi! I want to book a private car.\n\nPickup: ${formData.get('pickup')}\nDrop: ${formData.get('drop')}\nDate: ${formattedDate}\nTime: ${formattedTime}\nPassengers: ${formData.get('passengers')}\nName: ${formData.get('name')}\nPhone: ${formData.get('phone')}`;
+    window.open(`https://wa.me/917985417822?text=${encodeURIComponent(message)}`, '_blank');
+});
+
+
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const formData = new FormData(this);
+            const message = `Hi! I have a query.\n\nName: ${formData.get('name')}\nPhone: ${formData.get('phone')}\nEmail: ${formData.get('email')}\nMessage: ${formData.get('message')}`;
+            window.open(`https://wa.me/917985417822?text=${encodeURIComponent(message)}`, '_blank');
+        });
+
+        // Call Now Function
+        function callNow() {
+            window.open('tel:+917985417822');
+        }
+
+        // Initialize app when DOM is loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set current date and time
+            const today = new Date().toISOString().split('T')[0];
+            document.querySelectorAll('input[type="date"]').forEach(input => {
+                input.value = today;
+            });
+            
+            const now = new Date();
+            const time = now.getHours().toString().padStart(2, '0') + ':' + now.getMinutes().toString().padStart(2, '0');
+            document.querySelectorAll('input[type="time"]').forEach(input => {
+                input.value = time;
+            });
+        });
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('slide-in');
+                }
+            });
+        }, observerOptions);
+
+        // Observe elements for animation
+        document.querySelectorAll('.service-card, .premium-card').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Car type selection
+        document.querySelectorAll('.premium-card.cursor-pointer').forEach(card => {
+            card.addEventListener('click', function() {
+                // Remove selection from all cards
+                document.querySelectorAll('.premium-card.cursor-pointer').forEach(c => {
+                    c.classList.remove('border-gold-accent');
+                    c.classList.add('border-transparent');
+                });
+                
+                // Add selection to clicked card
+                this.classList.remove('border-transparent');
+                this.classList.add('border-gold-accent');
+            });
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'96afcc9410ab8f95',t:'MTc1NDQ5NjU3MS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script>
+<script>
+    const pricePerPerson = 200;
+    const fareDisplay = document.querySelector('#sharedBookingForm .gold-accent');
+    const passengerSelect = document.querySelector('#sharedBookingForm select[name="passengers"]');
+
+    // Update fare dynamically
+    passengerSelect.addEventListener('change', function () {
+        const passengers = parseInt(this.value, 10);
+        fareDisplay.textContent = `₹${pricePerPerson * passengers}`;
+    });
+</script>
+</body>
+</html>
